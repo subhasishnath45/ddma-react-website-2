@@ -1,0 +1,410 @@
+---
+alwaysApply: false
+---
+# EdTech Website — Project Rules
+
+## 1. Project goal
+
+Build a clean, responsive, multi-page website for a fictional EdTech company. Keep the code easy to explain to students who are learning React.
+
+Priorities:
+- Use simple React components and clear naming.
+- Use a proper but lightweight project structure.
+- Keep pages, reusable components, route definitions, and sample data separate.
+- Prefer readable code over clever abstractions.
+- Do not add libraries, patterns, or architecture that the project does not need.
+- Use realistic sample content. Do not add backend, authentication, or payment functionality unless requested.
+
+## 2. Technology choices
+
+Use this stack consistently:
+
+- **App setup:** Create React App, created with `npx create-react-app@latest my-app`.
+- **UI:** React.
+- **Navigation:** `react-router-dom`.
+- **Grid and layout:** `react-bootstrap` components, especially `Container`, `Row`, and `Col`.
+- **Component styling:** Tailwind CSS utility classes.
+- **Page-specific styling:** SCSS files only when a page needs styling that would be awkward to express with Tailwind.
+- **Optional component styling:** `styled-components` only when a component genuinely needs dynamic or reusable CSS that is clearer than Tailwind. Do not use it by default.
+- **Carousel and basic UI:** React-Bootstrap `Carousel` and other simple React-Bootstrap components where useful.
+- **Icons:** Font Awesome for React.
+- **Fonts:** Google Fonts — **Poppins** for headings and **Inter** for body text.
+
+Do not use Next.js. This project is a standard React application created with Create React App.
+
+## 3. Initial setup
+
+Create the application:
+
+```bash
+npx create-react-app@latest my-app
+cd my-app
+```
+
+Install the main dependencies:
+
+```bash
+npm install react-router-dom react-bootstrap bootstrap
+npm install -D tailwindcss@3.4.17 postcss autoprefixer sass
+npx tailwindcss init -p
+npm install @fortawesome/fontawesome-svg-core @fortawesome/free-solid-svg-icons @fortawesome/react-fontawesome
+```
+
+Install styled-components only if it is needed:
+
+```bash
+npm install styled-components
+```
+
+Use the installed package versions and APIs. Do not switch the project to Vite or another framework.
+
+## 4. Visual direction
+
+Create a friendly, modern, trustworthy EdTech brand. Use a consistent visual system across all pages.
+
+### Color palette
+
+Use these colors as the starting theme:
+
+| Purpose | Color | Hex |
+|---|---|---|
+| Primary / headings | Deep navy | `#172554` |
+| Secondary | Teal | `#0F766E` |
+| Accent | Warm amber | `#F59E0B` |
+| Main background | Off-white | `#F8FAFC` |
+| Surface / cards | White | `#FFFFFF` |
+| Main text | Slate | `#334155` |
+| Muted text | Slate grey | `#64748B` |
+| Borders | Light slate | `#E2E8F0` |
+
+Use the palette consistently. Keep most page backgrounds light, use navy for strong headings and navigation, teal for primary actions, and amber sparingly for highlights.
+
+### Typography
+
+Load Google Fonts **Poppins** and **Inter**. Use:
+- Poppins: headings and prominent display text.
+- Inter: paragraphs, navigation, labels, buttons, and general UI.
+
+Use a clear type scale. Avoid very small body text and overly long line lengths.
+
+### General visual style
+
+- Clean layouts with generous whitespace.
+- Rounded cards and buttons, but do not overuse pills.
+- Subtle borders and restrained shadows.
+- Consistent spacing, alignment, and button styles.
+- Responsive layouts that work on mobile, tablet, and desktop.
+- Use real-looking course titles, descriptions, instructor names, and categories.
+- Use local assets in `src/assets` or simple CSS gradients/placeholders when suitable. Do not rely on broken image URLs.
+- Add meaningful `alt` text to informative images.
+
+## 5. Required pages and navigation
+
+Create these pages:
+
+1. **Home** — hero section, a simple carousel, featured courses, benefits, testimonials, and a call-to-action.
+2. **Courses** — course listing with category labels and a simple search or category filter if it can be implemented clearly with local sample data.
+3. **Course Details** — details for an individual course, selected using a route parameter.
+4. **About** — company introduction, mission, and a few simple statistics or team highlights.
+5. **Contact** — contact information and a front-end contact form with basic required-field validation. Do not claim that the form sends data to a server.
+6. **Not Found** — a simple 404 page with a link back to Home.
+
+Use these routes:
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/courses` | Courses |
+| `/courses/:courseId` | Course Details |
+| `/about` | About |
+| `/contact` | Contact |
+| `*` | Not Found |
+
+Use `BrowserRouter`, `Routes`, `Route`, `NavLink`, `Link`, `Outlet`, and `useParams` from `react-router-dom` as appropriate.
+
+Navigation rules:
+- Put the main navigation in a reusable `Navbar` component.
+- Put the footer in a reusable `Footer` component.
+- Use `NavLink` for navigation items so the active page can be styled.
+- Use `Link` for internal navigation. Do not use normal `<a href>` links for internal routes, because that reloads the page.
+- Use normal anchor tags only for external websites, email addresses, or telephone links.
+- Make the mobile navigation usable and keyboard accessible.
+
+## 6. Suggested project structure
+
+Keep the structure straightforward. Create files as they are needed; do not create empty folders or placeholder files just to match this example.
+
+```text
+my-app/
+├── public/
+│   └── index.html
+├── src/
+│   ├── assets/
+│   │   └── images/
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   └── PageHeader.jsx
+│   │   ├── home/
+│   │   │   ├── Hero.jsx
+│   │   │   ├── HomeCarousel.jsx
+│   │   │   └── TestimonialCard.jsx
+│   │   └── courses/
+│   │       └── CourseCard.jsx
+│   ├── data/
+│   │   └── courses.js
+│   ├── layouts/
+│   │   └── MainLayout.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Courses.jsx
+│   │   ├── CourseDetails.jsx
+│   │   ├── About.jsx
+│   │   ├── Contact.jsx
+│   │   └── NotFound.jsx
+│   ├── routes/
+│   │   └── AppRoutes.jsx
+│   ├── styles/
+│   │   ├── index.css
+│   │   ├── main.scss
+│   │   ├── _variables.scss
+│   │   └── pages/
+│   │       ├── _home.scss
+│   │       └── _contact.scss
+│   ├── App.js
+│   └── index.js
+├── tailwind.config.js
+└── package.json
+```
+
+Use `.jsx` for React component files. Keep `App.js` and `index.js` in the standard Create React App locations.
+
+## 7. Styling responsibilities
+
+Avoid fighting between Bootstrap, Tailwind, and SCSS. Each tool has a clear job.
+
+### React-Bootstrap
+
+Use React-Bootstrap primarily for page structure and grid layout:
+
+```jsx
+import { Container, Row, Col } from "react-bootstrap";
+
+function ExampleSection() {
+  return (
+    <Container>
+      <Row className="align-items-center">
+        <Col md={6}>
+          {/* Content */}
+        </Col>
+        <Col md={6}>
+          {/* Content */}
+        </Col>
+      </Row>
+    </Container>
+  );
+}
+```
+
+Use the Bootstrap grid for responsive rows and columns. Do not recreate the grid with custom CSS or Tailwind unless there is a specific reason.
+
+### Tailwind CSS
+
+Use Tailwind for most component-level styling:
+- Spacing and sizing.
+- Text size, weight, and color.
+- Flexbox and alignment inside components.
+- Borders, rounded corners, backgrounds, and shadows.
+- Hover, focus, and responsive states.
+
+Prefer readable class lists. If a class list becomes very long or hard to understand, split the UI into a small reusable component rather than adding a complex abstraction.
+
+### SCSS
+
+Use SCSS only for page-specific styles or styles that are clearer in a stylesheet, such as:
+- A complex hero background or decorative shape.
+- Page-specific animations.
+- A small set of page-level layout adjustments.
+
+Keep selectors scoped to a page-specific class, such as `.home-page` or `.contact-page`. Avoid broad selectors that unexpectedly change Bootstrap or Tailwind components.
+
+Do not duplicate Tailwind utility styles in SCSS.
+
+### styled-components
+
+`styled-components` is optional. Use it only when a component needs dynamic styling based on props or a reusable style that would be awkward in Tailwind.
+
+Do not use styled-components and Tailwind to style the same element. Do not create styled versions of Bootstrap components unless there is a clear need.
+
+### Tailwind configuration
+
+Use Tailwind CSS v3 for the simple Create React App setup. Configure `tailwind.config.js` to scan React source files and extend the project theme.
+
+Example:
+
+```js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  corePlugins: {
+    // Keep Bootstrap's base styles and component layout from being reset by Tailwind Preflight.
+    preflight: false,
+  },
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          navy: "#172554",
+          teal: "#0F766E",
+          amber: "#F59E0B",
+        },
+      },
+      fontFamily: {
+        heading: ["Poppins", "sans-serif"],
+        body: ["Inter", "sans-serif"],
+      },
+    },
+  },
+  plugins: [],
+};
+```
+
+In `src/styles/index.css`, include:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+Import styles in `src/index.js` in this order:
+
+```js
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./styles/index.css";
+import "./styles/main.scss";
+```
+
+Keep SCSS selectors scoped so that importing it after Tailwind does not unintentionally override utility classes.
+
+Load the Google Fonts in `public/index.html` using the Google Fonts stylesheet for Poppins and Inter. Use sensible fallback fonts.
+
+## 8. Component and code conventions
+
+- Use functional components and React hooks.
+- Use one main component per file.
+- Use PascalCase for component and page filenames.
+- Use camelCase for variables and functions.
+- Keep components small and focused on one responsibility.
+- Keep repeated sample content in `src/data`, not duplicated across pages.
+- Use `.map()` to render repeated cards or navigation items.
+- Add a stable `key` to every element rendered from a list.
+- Use props to pass data into reusable components.
+- Use `useState` for simple local UI state, such as a course filter or form fields.
+- Use `useParams` to read the course ID on the Course Details page.
+- Use clear variable names and straightforward conditional rendering.
+- Avoid unnecessary Context, Redux, custom hooks, API layers, and advanced patterns for this teaching project.
+- Do not use TypeScript unless specifically requested.
+- Do not use inline styles unless a value is genuinely dynamic and cannot reasonably be handled with a class.
+- Do not put all pages or all components into one file.
+- Do not leave unused imports, console logs, or dead code.
+
+## 9. Simple carousel and other UI components
+
+Use React-Bootstrap `Carousel` for the Home page carousel. Keep it to around three slides.
+
+Carousel requirements:
+- Use a clear heading and short supporting text on each slide.
+- Include previous/next controls and indicators.
+- Use readable text contrast.
+- Make the carousel responsive.
+- Use suitable images from the project assets or CSS backgrounds.
+- Keep the carousel content simple enough to explain to beginners.
+
+Other reusable UI elements may include:
+- Course cards.
+- Buttons and links.
+- Section headings.
+- Testimonial cards.
+- A call-to-action section.
+- Contact form fields.
+
+Do not add a component library on top of React-Bootstrap unless requested.
+
+## 10. Font Awesome icons
+
+Use Font Awesome React components. Import only the icons used by the application.
+
+Example:
+
+```jsx
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGraduationCap } from "@fortawesome/free-solid-svg-icons";
+
+function Example() {
+  return (
+    <div>
+      <FontAwesomeIcon icon={faGraduationCap} aria-hidden="true" />
+      <span>Learn with confidence</span>
+    </div>
+  );
+}
+```
+
+Do not use icon fonts or Unicode symbols as substitutes for the selected icon library. Decorative icons should be hidden from screen readers with `aria-hidden="true"`. Give icon-only buttons an accessible label.
+
+## 11. Accessibility and responsive behavior
+
+Follow basic accessibility practices:
+- Use semantic HTML elements such as `header`, `nav`, `main`, `section`, and `footer`.
+- Use a logical heading order.
+- Give form controls visible labels.
+- Use descriptive link text.
+- Provide useful image `alt` text, or empty `alt=""` for purely decorative images.
+- Ensure buttons and links are keyboard accessible.
+- Keep visible focus indicators.
+- Do not communicate meaning through color alone.
+- Use sufficient text/background contrast.
+- Ensure navigation and content work at mobile widths.
+
+Use React-Bootstrap responsive grid breakpoints and Tailwind responsive utilities where appropriate.
+
+## 12. Functional expectations
+
+- All navigation links must lead to working routes.
+- Course cards should link to the matching `/courses/:courseId` route.
+- Course Details should display the correct course based on `courseId`.
+- An unknown course ID should show a friendly not-found state or redirect to the Courses page.
+- The Courses page may use local sample data; no API is required.
+- The contact form should demonstrate controlled inputs and basic validation. Show a local success message after valid submission, and clearly treat it as a demonstration rather than a real email submission.
+- The carousel controls should work.
+- Buttons should have a meaningful action. Do not add decorative buttons that do nothing.
+
+## 13. Suggested build order
+
+Build the project in this order so students can follow the development process:
+
+1. Create the React app and install dependencies.
+2. Configure Tailwind and import Bootstrap, Tailwind, and SCSS.
+3. Add the Google Fonts and color theme.
+4. Create the shared `Navbar`, `Footer`, and `MainLayout`.
+5. Configure React Router and confirm every route loads.
+6. Add the course sample data and reusable `CourseCard`.
+7. Build the Home page and carousel.
+8. Build the Courses and Course Details pages.
+9. Build the About and Contact pages.
+10. Add the Not Found page.
+11. Check responsive behavior, links, forms, and basic accessibility.
+12. Remove unused Create React App starter files and code.
+
+## 14. Important instruction for future changes
+
+Before adding a new dependency or changing the project structure, check whether the requirement can be met with the existing stack.
+
+Keep the implementation beginner-friendly. When generating or modifying code:
+- Explain non-obvious React concepts briefly when asked.
+- Prefer complete, runnable examples over disconnected snippets.
+- Mention the exact file path for each new or changed file.
+- Keep naming and styling conventions consistent.
+- Do not silently replace React Router, React-Bootstrap, Tailwind, or Create React App with alternatives.
